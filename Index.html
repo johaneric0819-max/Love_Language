@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Encrypted Message ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <title>Untukmu ❤️</title>
+    <!-- Menambahkan font Dancing Script untuk tulisan romantis di akhir -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fira+Code:wght@400;600&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     
     <style>
         * {
@@ -19,11 +20,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden; /* Mencegah scroll */
+            overflow: hidden; 
             background-color: #000;
         }
 
-        /* Container untuk foto background agar bisa bergerak bebas tanpa merusak layout */
         .bg-container {
             position: fixed;
             top: 0;
@@ -34,17 +34,14 @@
             z-index: -2;
         }
 
-        /* Setup foto dan animasi bergeraknya */
         .bg-image {
-            width: 115%; /* Sengaja dibuat lebih besar dari layar agar bisa digeser */
+            width: 115%; 
             height: 115%;
-            /* Kamu bisa mengganti URL di bawah ini dengan link fotomu sendiri */
-            background: url('https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?q=80&w=1920&auto=format&fit=crop') no-repeat center center;
+            background: url('https://img.sanishtech.com/u/7fd4c9aff1d61d01e09164a5dd1bd1cb.png') no-repeat center center;
             background-size: cover;
             animation: moveBackground 25s ease-in-out infinite alternate;
         }
 
-        /* Overlay gelap transparan agar tulisan tetap terbaca */
         .bg-overlay {
             position: fixed;
             top: 0;
@@ -55,7 +52,6 @@
             z-index: -1;
         }
 
-        /* Animasi Ken Burns (Zoom & Pan) untuk background */
         @keyframes moveBackground {
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(-3%, -3%) scale(1.08); }
@@ -70,11 +66,12 @@
             border-radius: 20px;
             padding: 40px;
             width: 85%;
-            max-width: 500px; /* Sedikit diperlebar untuk kenyamanan baca di desktop */
+            max-width: 500px; 
             box-shadow: 0 25px 45px rgba(0,0,0,0.5);
             color: #fff;
             z-index: 10;
             text-align: center;
+            transition: all 1s ease; /* Transisi halus */
         }
 
         h2 {
@@ -84,6 +81,7 @@
             color: #ff4757;
             text-shadow: 0 2px 4px rgba(0,0,0,0.3);
             font-size: 1.8rem;
+            transition: opacity 0.5s;
         }
 
         .terminal-text {
@@ -95,6 +93,7 @@
             margin: 25px 0;
             line-height: 1.7;
             text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            transition: opacity 1s ease;
         }
 
         .cursor {
@@ -109,6 +108,32 @@
 
         @keyframes blink { 50% { opacity: 0; } }
 
+        .finale-section {
+            display: none;
+            opacity: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 2s ease-in;
+        }
+
+        .romantic-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff9ff3;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            position: relative; /* Untuk patokan tombol kabur */
+        }
+
         button {
             background: linear-gradient(135deg, #ff4757, #ff6b81);
             color: white;
@@ -120,9 +145,10 @@
             border-radius: 30px;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
-            transition: all 0.3s ease;
-            width: 100%; /* Tombol lebih proporsional */
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%; 
             max-width: 250px;
+            z-index: 20;
         }
 
         button:hover {
@@ -130,10 +156,25 @@
             box-shadow: 0 8px 25px rgba(255, 71, 87, 0.7);
         }
 
+        #btn-yes {
+            background: linear-gradient(135deg, #2ed573, #7bed9f);
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+        }
+        
+        #btn-yes:hover {
+            box-shadow: 0 8px 25px rgba(46, 213, 115, 0.7);
+        }
+
+        #btn-no {
+            background: linear-gradient(135deg, #747d8c, #a4b0be);
+            box-shadow: 0 5px 15px rgba(116, 125, 140, 0.4);
+        }
+
         .heart {
             position: absolute;
             bottom: -30px;
             color: #ff4757;
+            /* Tambahkan efek bergoyang (sway) pada animasi */
             animation: floatUp ease-in forwards;
             opacity: 0;
             z-index: 1;
@@ -141,88 +182,73 @@
         }
 
         @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.5); opacity: 1; }
-            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+            0% { transform: translateY(0) translateX(0) scale(0.5); opacity: 1; }
+            50% { transform: translateY(-50vh) translateX(25px) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-110vh) translateX(-25px) scale(1.5); opacity: 0; }
         }
 
-        /* Tablet & Mobile Besar */
         @media (max-width: 768px) {
-            .glass-card {
-                padding: 30px 25px;
-                width: 90%;
-            }
-            .terminal-text {
-                font-size: 14px;
-                min-height: 220px; /* Lebih tinggi karena teks akan terlipat ke bawah */
-                margin: 20px 0;
-            }
+            .glass-card { padding: 30px 25px; width: 90%; }
+            .terminal-text { font-size: 14px; min-height: 220px; margin: 20px 0; }
             h2 { font-size: 1.5rem; }
+            .romantic-text { font-size: 1.8rem; }
         }
 
-        /* Mobile Standard & Kecil (iPhone dll) */
         @media (max-width: 480px) {
-            .glass-card {
-                padding: 25px 20px;
-                width: 92%;
-                border-radius: 15px;
-            }
-            .terminal-text {
-                font-size: 13px;
-                line-height: 1.6;
-                min-height: 260px; /* Menampung kalimat panjang yang terlipat (wrap) */
-                margin: 15px 0;
-            }
-            h2 { 
-                font-size: 1.3rem; 
-                letter-spacing: 0.5px;
-            }
-            button {
-                padding: 12px 20px;
-                font-size: 14px;
-                width: 100%; /* Tombol penuh di layar kecil agar mudah ditekan */
-                max-width: none;
-            }
+            .glass-card { padding: 25px 20px; width: 92%; border-radius: 15px; }
+            .terminal-text { font-size: 13px; min-height: 260px; margin: 15px 0; }
+            h2 { font-size: 1.3rem; }
+            .romantic-text { font-size: 1.6rem; }
+            button { padding: 12px 20px; font-size: 14px; width: 100%; max-width: none; }
+            .btn-group { flex-direction: row; }
         }
         
-        /* Layar sangat kecil (iPhone SE / Galaxy Fold) */
         @media (max-width: 360px) {
-            .terminal-text {
-                font-size: 12px;
-                min-height: 290px;
-            }
+            .terminal-text { font-size: 12px; min-height: 290px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Elemen Background Bergerak -->
     <div class="bg-container">
         <div class="bg-image"></div>
     </div>
     
-    <!-- Lapisan gelap agar teks mudah dibaca -->
     <div class="bg-overlay"></div>
 
-    <!-- Kotak Pesan Utama -->
-    <div class="glass-card">
+    <!-- Kotak Utama -->
+    <div class="glass-card" id="main-card">
         <h2 id="judul">System Locked_</h2>
+        
+        <!-- Layar Terminal (Tahap 1) -->
         <div class="terminal-text" id="teks-layar">
             > Status: Menunggu otorisasi...<br>
             > Sistem mendeteksi anomali detak jantung.<br>
             > Membutuhkan aksi pengguna.<br>
             <span class="cursor"></span>
         </div>
+        
         <button id="btn-aksi" onclick="mulaiProgram()">Run Love_Letter.exe</button>
+
+        <!-- Kejutan Romantis (Tahap 2 - Awalnya Disembunyikan) -->
+        <div class="finale-section" id="kejutan-akhir">
+            <div class="romantic-text" id="teks-romantis">
+                Jadi... setelah semua memori yang kita lalui,<br><br>
+                Maukah kamu terus berjalan bersamaku? 🥰
+            </div>
+            <div class="btn-group">
+                <button id="btn-yes" onclick="jawabanDiterima()">Maukah! ❤️</button>
+                <button id="btn-no">Nggak</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Elemen Audio Backgound -->
     <audio id="lagu-cinta" loop>
         <source src="https://www.image2url.com/r2/default/audio/1786435786764-5d3cbe2e-f48a-4faa-98fa-b44bcacde96c.mp3" type="audio/mpeg">
         Browser kamu tidak mendukung elemen audio.
     </audio>
 
     <script>
-        // --- BAGIAN INI BISA KAMU UBAH SESUAI KEINGINANMU ---
         const pesanRomantis = [
             "> Otorisasi berhasil.",
             "> Mengakses memori hati...",
@@ -234,31 +260,26 @@
             "> Aku tidak hanya ingin hadir di saat bahagiamu datang." ,
             "> Aku juga ingin menemani lelahmu, mendengar kecewamu," , 
             "> dan memeluk semua luka yang selama ini kamu simpan sendiri dalam diam." , 
-            "> I love you! ❤️"
+            "> Proses selesai... Mengeksekusi kejutan.exe"
         ];
-        // -----------------------------------------------------
 
         let baris = 0;
         let indexKarakter = 0;
         const layar = document.getElementById("teks-layar");
         const tombol = document.getElementById("btn-aksi");
         const judul = document.getElementById("judul");
+        const mainCard = document.getElementById("main-card");
         let intervalHati;
 
         function mulaiProgram() {
-            // 1. Putar Musik 
             const musik = document.getElementById("lagu-cinta");
             musik.volume = 0.6; 
             musik.play().catch(e => console.log("Audio diblokir oleh browser"));
 
-            // 2. Sembunyikan tombol dengan animasi
             tombol.style.opacity = "0";
             setTimeout(() => { tombol.style.display = "none"; }, 300);
             
-            // 3. Ubah judul
             setTimeout(ketikPesan, 1500);
-            
-            // Mulai hujan hati 
             intervalHati = setInterval(buatHati, 800);
         }
 
@@ -267,52 +288,106 @@
                 let teksSaatIni = pesanRomantis[baris];
                 
                 if (indexKarakter < teksSaatIni.length) {
-                    // Menambah karakter satu per satu (efek ngetik)
                     layar.innerHTML = layar.innerHTML.replace('<span class="cursor"></span>', '');
                     layar.innerHTML += teksSaatIni.charAt(indexKarakter) + '<span class="cursor"></span>';
                     indexKarakter++;
                     
-                    // Kecepatan ngetik
                     let kecepatan = Math.random() * 50 + 100; 
                     setTimeout(ketikPesan, kecepatan);
                 } else {
-                    // Pindah ke baris berikutnya
                     layar.innerHTML = layar.innerHTML.replace('<span class="cursor"></span>', '');
                     layar.innerHTML += '<br><span class="cursor"></span>';
                     baris++;
                     indexKarakter = 0;
                     
-                    // Jeda antar kalimat 
                     setTimeout(ketikPesan, 2500); 
                 }
             } else {
-                // Selesai ngetik
-                judul.innerHTML = "Message Decrypted ❤️";
-                judul.style.color = "#ff4757";
+                // Tahap 1 Selesai -> Panggil Tahap 2 (Kejutan)
+                judul.innerHTML = "System Unlocked 🔓";
+                judul.style.color = "#2ed573";
+                setTimeout(tampilkanKejutan, 1500);
             }
+        }
+
+        function tampilkanKejutan() {
+            // Sembunyikan terminal teks perlahan
+            layar.style.opacity = "0";
+            judul.style.opacity = "0";
+            
+            setTimeout(() => {
+                layar.style.display = "none";
+                judul.style.display = "none";
+                
+                // Tampilkan bagian kejutan dengan tulisan romantis
+                const kejutan = document.getElementById("kejutan-akhir");
+                kejutan.style.display = "flex";
+                
+                // Sedikit delay agar transisi display ke opacity berjalan mulus
+                setTimeout(() => {
+                    kejutan.style.opacity = "1";
+                    // Ubah border card agar terasa lebih hangat
+                    mainCard.style.borderTop = "1px solid rgba(255, 159, 243, 0.5)";
+                    mainCard.style.borderLeft = "1px solid rgba(255, 159, 243, 0.5)";
+                    mainCard.style.boxShadow = "0 25px 45px rgba(255, 159, 243, 0.2)";
+                }, 100);
+            }, 1000);
+        }
+
+        // Trik: Membuat tombol "Tidak" kabur saat disentuh/didekati
+        const btnNo = document.getElementById("btn-no");
+        
+        function lariDariCursor() {
+            // Ubah posisi menjadi fixed agar bebas bergerak di layar
+            btnNo.style.position = 'fixed';
+            
+            // Kalkulasi posisi acak di dalam area layar
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 20);
+            
+            btnNo.style.left = `${Math.max(10, x)}px`;
+            btnNo.style.top = `${Math.max(10, y)}px`;
+        }
+
+        // Jalankan saat mouse mendekat (di laptop) atau disentuh (di HP)
+        btnNo.addEventListener("mouseover", lariDariCursor);
+        btnNo.addEventListener("touchstart", (e) => {
+            e.preventDefault(); // Mencegah tombol sempat terklik di HP
+            lariDariCursor();
+        });
+
+        function jawabanDiterima() {
+            // Hapus tombol-tombol
+            document.querySelector(".btn-group").style.display = "none";
+            
+            // Ubah teks romantis
+            const teksRomantis = document.getElementById("teks-romantis");
+            teksRomantis.innerHTML = "Aku tahu kamu pasti pilih Ya! 💖<br>I Love You More Than Anything! 🥰✨";
+            teksRomantis.style.fontSize = "2.8rem";
+            
+            // Ledakan Cinta! Buat banyak hati secara cepat
+            clearInterval(intervalHati);
+            for (let i = 0; i < 50; i++) {
+                setTimeout(buatHati, i * 50);
+            }
+            intervalHati = setInterval(buatHati, 300); // Lanjutkan dengan tempo sedang
         }
 
         function buatHati() {
             const hati = document.createElement("div");
             hati.classList.add("heart");
             
-            // Variasi emoji hati
-            const emojiHati = ["❤️", "💖", "💕", "✨"];
+            const emojiHati = ["❤️", "💖", "💕", "✨", "🥰"];
             hati.innerHTML = emojiHati[Math.floor(Math.random() * emojiHati.length)];
             
-            // Posisi horizontal acak
             hati.style.left = Math.random() * 100 + "vw";
-            
-            // Ukuran acak 
             hati.style.fontSize = (Math.random() * 20 + 15) + "px";
             
-            // Durasi animasi acak
             const durasi = Math.random() * 6 + 6; 
             hati.style.animationDuration = durasi + "s";
             
             document.body.appendChild(hati);
 
-            // Hapus elemen hati dari HTML setelah animasinya selesai
             setTimeout(() => {
                 hati.remove();
             }, durasi * 1000);
